@@ -84,6 +84,8 @@ select{background:var(--surface);border:1px solid var(--line);color:var(--ink);b
 .empty{padding:40px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
 
 .leaflet-container{font-family:var(--sans)}
+/* Free OpenStreetMap tiles, no key needed, turned dark to match the brand */
+.pp-tiles{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.6)}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .leaflet-popup-content{margin:12px 14px;font-size:.88rem;line-height:1.4}
 .leaflet-popup-content b{font-size:1rem}
@@ -280,7 +282,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:.85rem;colo
     var cheapest=data.filter(function(s){return s.from!=null}).sort(function(a,b){return a.from-b.from})[0];
     document.getElementById('stats').innerHTML='<span><b>'+data.length+'</b>studios mapped</span><span><b>'+Object.keys(counts).length+'</b>studio types</span><span><b>'+Object.keys(areas).length+'</b>corners of London</span>'+(cheapest?'<span><b>£'+cheapest.from+'</b>cheapest hourly rate</span>':'');
     map=L.map('map',{scrollWheelZoom:false,zoomControl:true}).setView([51.51,-0.11],11);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'pp-tiles',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
     data.forEach(function(s){
       if(s.lat==null||s.lng==null)return;
       var m=L.marker([s.lat,s.lng],{icon:icon(s,false),title:s.name}).bindPopup(popup(s));
