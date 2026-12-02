@@ -69,6 +69,7 @@ blockquote{margin:0;border-left:4px solid var(--accent);padding:4px 0 4px 18px;f
 .work .cap b{font-weight:600;font-size:1rem}
 .work .cap span{color:var(--muted);font-size:.82rem}
 .work .cap .sig{color:var(--accent);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em}
+.work .cap .price.sold{color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:.8rem}
 .work .cap .price{color:var(--ink);font-weight:600;font-size:.95rem;margin-top:6px;font-variant-numeric:tabular-nums}
 
 .cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;padding-block:48px;border-top:1px solid var(--line)}
@@ -147,7 +148,7 @@ body{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothin
 
   <div class="wall-head">
     <h2>Works</h2>
-    <p>Prices in GBP. Framing and delivery quoted separately. Each work comes with a signed certificate of authenticity.</p>
+    <p>24 works sold, 7 available. Available works first. Prices in GBP. Framing and delivery quoted separately. Each work comes with a signed certificate of authenticity.</p>
   </div>
   <section class="wall" id="wall" aria-label="Works by MCCXLV"></section>
 
@@ -214,7 +215,7 @@ body{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothin
 
 <script>
 // Works from the artist's 2025 catalogue. Add an image path to show a work on the wall.
-const A='/assets/artists/mccxlv/';
+const A='/art/mccxlv/';
 const works=[
  {t:'EVIM',m:'Acrylic on canvas',w:40,h:45,y:2024,img:'evim.jpg',d:'A figure suspended between human cognition and mechanical logic. Awareness fragments as technology reshapes perception and identity.'},
  {t:'Toxic System',m:'Acrylic on wood',w:18,h:20,y:2019,img:'toxic-system.jpg',d:'A figure conditioned to survive within harmful structures. The work reflects how adaptation often replaces escape in environments that quietly erode the self.'},
@@ -225,37 +226,39 @@ const works=[
  {t:'Melancholia',m:'Mixed media on canvas',w:20,h:24,y:2018,img:'melancholia.jpg',d:'A reflection on Nigeria before and after independence, viewed through a fragmented psychological landscape. The work questions nationhood, memory and value.'},
  {t:'Numb',m:'Acrylic on cardboard',w:18,h:20,y:2021,img:'numb.jpg',d:'Sensory and emotional shutdown coexist with fleeting euphoria and depression. The piece examines resilience under overexposure, heartbreak and systemic pressure on body and psyche.'},
  {t:'The Fall and the Rise',m:'Mixed media on canvas',w:20,h:24,y:2019,img:'the-fall-and-the-rise.jpg',d:'Religion, industry and even the internet emerge as human attempts to confront and organise the burden of awareness.'},
- {t:'Homo Excellence',m:'Mixed media on canvas',w:30,h:35,y:2018,img:'',d:'A reclaiming of identity against inherited stereotypes. The figure confronts imposed narratives of inferiority while asserting dignity, agency and self sovereignty.'},
- {t:'Anxiety Denouement',m:'Acrylic on wood',w:18,h:20,y:2019,img:'',d:'Anxiety compressed to its threshold, where tension no longer escalates but clarifies. The distorted gaze traps the viewer inside the pause between pressure and release.'},
- {t:'Stockholm',m:'Acrylic on canvas',w:24,h:32,y:2019,img:'',d:'An emotional contradiction where attachment and confinement coexist within the same psychological space.'},
+ {t:'Homo Excellence',m:'Mixed media on canvas',w:30,h:35,y:2018,img:'homo-excellence.jpg',d:'A reclaiming of identity against inherited stereotypes. The figure confronts imposed narratives of inferiority while asserting dignity, agency and self sovereignty.'},
+ {t:'Anxiety Denouement',m:'Acrylic on wood',w:18,h:20,y:2019,img:'anxiety-denouement.jpg',d:'Anxiety compressed to its threshold, where tension no longer escalates but clarifies. The distorted gaze traps the viewer inside the pause between pressure and release.'},
+ {t:'Stockholm',m:'Acrylic on canvas',w:24,h:32,y:2019,img:'stockholm.jpg',d:'An emotional contradiction where attachment and confinement coexist within the same psychological space.'},
  {t:'Defiance',m:'Acrylic on canvas',w:18,h:22,y:2018,img:'defiance.jpg',d:'Of what use is the light when you can\'t see what\'s on the other side.'},
  {t:'Fiat Fiend',m:'Acrylic on canvas',w:25,h:30,y:2020,img:'fiat-fiend.jpg',d:'A confrontation with obsession and artificial value. Money becomes both absence driven hunger and dominating force.'},
  {t:'In the End',m:'Acrylic on canvas',w:30,h:35,y:2018,img:'in-the-end.jpg',d:'A symbolic vision of final reckoning where divine law, celestial intervention and human fate converge.'},
- {t:'Obirin Arewa',m:'Mixed media on canvas',w:20,h:24,y:2018,img:'',d:'Multiple phases of womanhood unfold within a single figure. The work traces the shifting identities a woman inhabits across time.'},
- {t:'Melanin Returns',m:'Acrylic on wood',w:18,h:20,y:2017,img:'',d:'An intimate reflection on loss and inheritance. Presence and absence collapse into a single moment of generational continuity.'},
+ {t:'Obirin Arewa',m:'Mixed media on canvas',w:20,h:24,y:2018,img:'obirin-arewa.jpg',d:'Multiple phases of womanhood unfold within a single figure. The work traces the shifting identities a woman inhabits across time.'},
+ {t:'Melanin Returns',m:'Acrylic on wood',w:18,h:20,y:2017,img:'melanin-returns.jpg',d:'An intimate reflection on loss and inheritance. Presence and absence collapse into a single moment of generational continuity.'},
  {t:'Dream',m:'Acrylic on canvas',w:16,h:20,y:2019,img:'dream.jpg',d:'A recurring dream rendered as a psychological landscape. The wish for flight breaks the quiet as birds suddenly emerge, transforming absence into possibility.'},
  {t:'My Space',m:'Mixed media on wood',w:30,h:36,y:2019,img:'my-space.jpg',d:'The search for a safe space, travelling through multiple dimensions.'},
- {t:'Times',m:'Mixed media on canvas',w:20,h:24,y:2020,img:'',d:'Life unfolds as fragments rather than a continuous whole. Clarity emerges only when attention settles on a single moment within the many splinters of experience.'},
+ {t:'Times',m:'Mixed media on canvas',w:20,h:24,y:2020,img:'times.jpg',d:'Life unfolds as fragments rather than a continuous whole. Clarity emerges only when attention settles on a single moment within the many splinters of experience.'},
  {t:'Thalassic',m:'Acrylic on canvas',w:20,h:30,y:2020,img:'thalassic.jpg',d:'Converging landscapes collapse into a single perceptual field. Land, sea and sky dissolve into one continuous horizon of sensation.'},
  {t:'Boutade',m:'Acrylic on canvas',w:25,h:30,y:2020,img:'boutade.jpg',d:'Internal pain translated into uncontrolled gesture. The work visualises pressure seeking release when the body is overwhelmed.'},
  {t:'Squall',m:'Acrylic on canvas',w:18,h:20,y:2020,img:'squall.jpg',d:'Emotional tempest as a passing force rather than a permanent state.'},
  {t:'Verdant',m:'Acrylic on canvas',w:18,h:20,y:2020,img:'verdant.jpg',d:'Emotional reset. Regeneration emerging without certainty or direction.'},
- {t:'Bluee',m:'Acrylic on wood',w:18,h:20,y:2019,img:'',d:'Lustful oscillation, striving to stay loyal.'},
- {t:'Zerodegreez',m:'Acrylic on wood',w:18,h:20,y:2019,img:'',d:'Snow melts to mud.'},
- {t:'Luster',m:'Acrylic on canvas',w:20,h:25,y:2018,img:'',d:'Light fractures the figure through opposing forces. Illumination reveals presence while preserving shadow.'},
- {t:'Inner Space',m:'Acrylic on wood',w:40,h:45,y:2019,img:'',d:'Movement and constellation of stars.'},
- {t:'Caliber',m:'Acrylic on canvas',w:16,h:20,y:2018,img:'',d:'A formation of birds moves forward under one leader, while beneath the landscape a hidden field of bones rests under swamp like terrain.'},
- {t:'Untitled',m:'Acrylic on wood',w:20,h:20,y:2019,img:'',d:'A butterfly pollinating a purple hibiscus in the dark. Quiet elegance, transformation and the fragile balance between delicacy and authority in nature.'}
+ {t:'Bluee',m:'Acrylic on wood',w:18,h:20,y:2019,img:'bluee.jpg',d:'Lustful oscillation, striving to stay loyal.'},
+ {t:'Zerodegreez',m:'Acrylic on wood',w:18,h:20,y:2019,img:'zerodegreez.jpg',d:'Snow melts to mud.'},
+ {t:'Luster',m:'Acrylic on canvas',w:20,h:25,y:2018,img:'luster.jpg',d:'Light fractures the figure through opposing forces. Illumination reveals presence while preserving shadow.'},
+ {t:'Inner Space',m:'Acrylic on wood',w:40,h:45,y:2019,img:'inner-space.jpg',d:'Movement and constellation of stars.'},
+ {t:'Caliber',m:'Acrylic on canvas',w:16,h:20,y:2018,img:'caliber.jpg',d:'A formation of birds moves forward under one leader, while beneath the landscape a hidden field of bones rests under swamp like terrain.'},
+ {t:'Throwaway',m:'Acrylic on canvas',w:25,h:35,y:2023,img:'throwaway.jpg',d:''},
+ {t:'Untitled',m:'Acrylic on wood',w:20,h:20,y:2019,img:'untitled.jpg',d:'A butterfly pollinating a purple hibiscus in the dark. Quiet elegance, transformation and the fragile balance between delicacy and authority in nature.'}
 ];
 const gbp={"Polka Dot Fur Coat":6500,"Numb":4750,"Defiance":3750,"Equanimity":6500,"The Fall and the Rise":3250,"Anxiety Denouement":3250,"Ember":2500,"Homo Excellence":5250,"In the End":5250,"Melancholia":2500,"Toxic System":2750,"Boutade":3750,"EVIM":13500,"Feline":5500,"Stockholm":4000,"Inner Space":9000,"Thalassic":3000,"Obirin Arewa":2500,"Fiat Fiend":3750,"Luster":2500,"My Space":5500,"Times":2500,"Squall":2000,"Bluee":2000,"Melanin Returns":2000,"Caliber":1750,"Verdant":2000,"Zerodegreez":2000,"Dream":1750,"Untitled":2000};
+const SOLD=new Set(["Feline", "Throwaway", "My Space", "Thalassic", "Times", "Bluee", "Obirin Arewa", "Luster", "Inner Space", "Untitled", "Caliber", "Dream", "Melancholia", "EVIM", "Homo Excellence", "Anxiety Denouement", "Ember", "Polka Dot Fur Coat", "Toxic System", "Stockholm", "Verdant", "Squall", "Fiat Fiend", "Boutade"]);
 const SIG=["EVIM","Polka Dot Fur Coat","Equanimity","Toxic System"];
-const price=w=>gbp[w.t]?'£'+gbp[w.t].toLocaleString('en-GB'):'Price on request';
+const price=w=>SOLD.has(w.t)?'Sold':gbp[w.t]?'£'+gbp[w.t].toLocaleString('en-GB'):'Price on request';
 const cm=n=>Math.round(n*2.54);
 const size=w=>`${w.w} x ${w.h} in (${cm(w.w)} x ${cm(w.h)} cm)`;
 const wall=document.getElementById('wall');
-works.filter(w=>w.img).forEach(w=>{
+works.filter(w=>w.img).sort((a,b)=>SOLD.has(a.t)-SOLD.has(b.t)).forEach(w=>{
   const b=document.createElement('button');b.className='work';b.type='button';
-  b.innerHTML=`<img src="${A+w.img}" alt="${w.t} by MCCXLV, ${w.m.toLowerCase()}, ${w.y}" loading="lazy"><span class="cap">${SIG.includes(w.t)?'<span class="sig">Signature work</span>':''}<b>${w.t}</b><span>${w.m}, ${w.y}</span><span>${size(w)}</span><span class="price">${price(w)}</span></span>`;
+  b.innerHTML=`<img src="${A+w.img}" alt="${w.t} by MCCXLV, ${w.m.toLowerCase()}, ${w.y}" loading="lazy"><span class="cap">${SIG.includes(w.t)?'<span class="sig">Signature work</span>':''}<b>${w.t}</b><span>${w.m}, ${w.y}</span><span>${size(w)}</span><span class="price${SOLD.has(w.t)?' sold':''}">${price(w)}</span></span>`;
   b.addEventListener('click',()=>showWork(w));wall.appendChild(b);
 });
 const dlg=document.getElementById('viewer');
@@ -263,7 +266,7 @@ function showWork(w){
   const i=document.getElementById('v-img');i.src=A+w.img;i.alt=w.t+' by MCCXLV';
   document.getElementById('v-title').textContent=w.t;
   document.getElementById('v-meta').textContent=`${w.m}, ${w.y}. ${size(w)}. ${price(w)}`;
-  document.getElementById('v-desc').textContent=w.d;
+  document.getElementById('v-desc').textContent=w.d||'';
   if(dlg.showModal)dlg.showModal();
 }
 document.getElementById('v-close').onclick=()=>dlg.close();
