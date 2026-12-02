@@ -1,0 +1,972 @@
+{
+ "checked": "2 December 2026",
+ "studios": [
+  {
+   "id": "s00",
+   "name": "Pirate Studios Dalston",
+   "categories": [
+    "rehearsal",
+    "music"
+   ],
+   "area": "North",
+   "neighbourhood": "Dalston",
+   "postcode": "N1 4BZ",
+   "lat": 51.54536,
+   "lng": -0.07735,
+   "price": "from £10/hr",
+   "from": 10,
+   "price_note": "self serve, 24/7",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://pirate.com/en/locations/london/",
+   "description": "24/7 self serve rehearsal, production and DJ rooms. Book and pay by the hour online."
+  },
+  {
+   "id": "s01",
+   "name": "Pirate Studios Camden",
+   "categories": [
+    "rehearsal",
+    "music"
+   ],
+   "area": "North",
+   "neighbourhood": "Kentish Town",
+   "postcode": "NW5 2TE",
+   "lat": 51.54852,
+   "lng": -0.13085,
+   "price": "from £10/hr",
+   "from": 10,
+   "price_note": "self serve, 24/7",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://pirate.com/en/locations/london/",
+   "description": "24/7 self serve rehearsal, production and DJ rooms. Book and pay by the hour online."
+  },
+  {
+   "id": "s02",
+   "name": "Pirate Studios Croydon",
+   "categories": [
+    "rehearsal",
+    "music"
+   ],
+   "area": "South",
+   "neighbourhood": "Croydon",
+   "postcode": "CR0 4WF",
+   "lat": 51.37457,
+   "lng": -0.11572,
+   "price": "from £10/hr",
+   "from": 10,
+   "price_note": "self serve, 24/7",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://pirate.com/en/locations/london/",
+   "description": "24/7 self serve rehearsal, production and DJ rooms. Book and pay by the hour online."
+  },
+  {
+   "id": "s03",
+   "name": "Pirate Studios Greenwich",
+   "categories": [
+    "rehearsal",
+    "music"
+   ],
+   "area": "South",
+   "neighbourhood": "Greenwich Peninsula",
+   "postcode": "SE7 7SJ",
+   "lat": 51.49094,
+   "lng": 0.02615,
+   "price": "from £10/hr",
+   "from": 10,
+   "price_note": "self serve, 24/7",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://pirate.com/en/locations/london/",
+   "description": "24/7 self serve rehearsal, production and DJ rooms. Book and pay by the hour online."
+  },
+  {
+   "id": "s04",
+   "name": "Pirate Studios Notting Hill",
+   "categories": [
+    "rehearsal",
+    "music"
+   ],
+   "area": "West",
+   "neighbourhood": "North Kensington",
+   "postcode": "W10 6TP",
+   "lat": 51.5117,
+   "lng": -0.21955,
+   "price": "from £10/hr",
+   "from": 10,
+   "price_note": "self serve, 24/7",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://pirate.com/en/locations/london/",
+   "description": "24/7 self serve rehearsal, production and DJ rooms. Book and pay by the hour online."
+  },
+  {
+   "id": "s05",
+   "name": "Bally Studios",
+   "categories": [
+    "rehearsal"
+   ],
+   "area": "North",
+   "neighbourhood": "Tottenham Hale",
+   "postcode": "N17",
+   "lat": 51.59809,
+   "lng": -0.07172,
+   "price": "from £15/hr",
+   "from": 15,
+   "price_note": "backline included",
+   "phone": "020 8808 0472",
+   "whatsapp": "07842 191282",
+   "website": "https://www.ballystudios.co.uk/",
+   "description": "Five soundproofed rehearsal rooms with backline included, free parking and optional recording."
+  },
+  {
+   "id": "s06",
+   "name": "Storm Rehearsal Studios",
+   "categories": [
+    "rehearsal"
+   ],
+   "area": "North",
+   "neighbourhood": "Holloway",
+   "postcode": "N7 8HS",
+   "lat": 51.55281,
+   "lng": -0.11282,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": "020 7700 0496",
+   "whatsapp": null,
+   "website": "https://stormrehearsalstudios.co.uk/",
+   "description": "Air conditioned rehearsal rooms with backline, equipment hire, storage and live recording sessions."
+  },
+  {
+   "id": "s07",
+   "name": "Music Complex",
+   "categories": [
+    "rehearsal",
+    "music"
+   ],
+   "area": "South",
+   "neighbourhood": "Deptford",
+   "postcode": "SE8 4PJ",
+   "lat": 51.47447,
+   "lng": -0.02616,
+   "price": "£30 for 3 hrs",
+   "from": 10,
+   "price_note": "backline included",
+   "phone": "020 8691 6666",
+   "whatsapp": null,
+   "website": "https://musicomplex.co.uk/",
+   "description": "Five equipped rehearsal rooms plus a recording studio, artist development and equipment hire."
+  },
+  {
+   "id": "s08",
+   "name": "Arch Studios",
+   "categories": [
+    "rehearsal"
+   ],
+   "area": "West",
+   "neighbourhood": "Stamford Brook",
+   "postcode": "W6 0XT",
+   "lat": 51.49601,
+   "lng": -0.24765,
+   "price": "from £16/hr",
+   "from": 16,
+   "price_note": "drums and amps included",
+   "phone": "020 8747 1116",
+   "whatsapp": null,
+   "website": "https://www.archstudios.co.uk/",
+   "description": "Five room rehearsal studio with drums, amps and backline included."
+  },
+  {
+   "id": "s09",
+   "name": "Survival Studios",
+   "categories": [
+    "rehearsal"
+   ],
+   "area": "West",
+   "neighbourhood": "Park Royal",
+   "postcode": "NW10 6TD",
+   "lat": 51.52574,
+   "lng": -0.25844,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": "020 8961 1977",
+   "whatsapp": null,
+   "website": "https://www.survivalstudios.co.uk/",
+   "description": "Music rehearsal rooms in north west London."
+  },
+  {
+   "id": "s10",
+   "name": "Urchin Studios",
+   "categories": [
+    "music",
+    "podcast"
+   ],
+   "area": "East",
+   "neighbourhood": "Hackney Wick",
+   "postcode": "E9 5HB",
+   "lat": 51.5418,
+   "lng": -0.02474,
+   "price": "£24/hr",
+   "from": 24,
+   "price_note": "studio hire",
+   "phone": "020 8533 9325",
+   "whatsapp": null,
+   "website": "https://urchinstudios.co.uk/",
+   "description": "Recording, production, mixing and podcasts, with studio, production room and engineer hire."
+  },
+  {
+   "id": "s11",
+   "name": "Noatune Studios",
+   "categories": [
+    "music"
+   ],
+   "area": "East",
+   "neighbourhood": "London Fields",
+   "postcode": "E8 3RL",
+   "lat": 51.53756,
+   "lng": -0.05903,
+   "price": "£40/hr + VAT",
+   "from": 40,
+   "price_note": "dry hire",
+   "phone": "020 7871 3839",
+   "whatsapp": null,
+   "website": "https://www.noatune.com/",
+   "description": "Dry hire or engineer led recording, mixing, mastering, voiceover and writing camps in Netil House."
+  },
+  {
+   "id": "s12",
+   "name": "Soho Sonic",
+   "categories": [
+    "music"
+   ],
+   "area": "Central",
+   "neighbourhood": "Fitzrovia",
+   "postcode": "W1W 8AZ",
+   "lat": 51.51716,
+   "lng": -0.14028,
+   "price": "from £70/hr",
+   "from": 70,
+   "price_note": "engineer incl., 4 hr min",
+   "phone": "020 7580 2088",
+   "whatsapp": null,
+   "website": "https://www.sohosonic.com/",
+   "description": "Recording, production and mixing in central London. Hourly sessions include an engineer."
+  },
+  {
+   "id": "s13",
+   "name": "Camden Sonic",
+   "categories": [
+    "music"
+   ],
+   "area": "North",
+   "neighbourhood": "Belsize Park",
+   "postcode": "NW5 4DS",
+   "lat": 51.55074,
+   "lng": -0.15022,
+   "price": "from £70/hr",
+   "from": 70,
+   "price_note": "engineer incl., 4 hr min",
+   "phone": "020 7580 2088",
+   "whatsapp": null,
+   "website": "https://www.sohosonic.com/camden-sonic/",
+   "description": "Full band and ensemble recording, production, Foley, 5.1 audio post and mixing."
+  },
+  {
+   "id": "s14",
+   "name": "The Recording Studio London",
+   "categories": [
+    "music",
+    "video"
+   ],
+   "area": "East",
+   "neighbourhood": "Canning Town",
+   "postcode": "E16 4SR",
+   "lat": 51.52136,
+   "lng": 0.00196,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": "020 3727 7286",
+   "whatsapp": null,
+   "website": "https://therecordingstudio.london/",
+   "description": "Recording, production, mixing and mastering, beats, video and artist development."
+  },
+  {
+   "id": "s15",
+   "name": "Roundhouse Studios",
+   "categories": [
+    "music",
+    "podcast"
+   ],
+   "area": "North",
+   "neighbourhood": "Chalk Farm",
+   "postcode": "NW1 8EH",
+   "lat": 51.54304,
+   "lng": -0.15131,
+   "price": "£60 per 4 hr session",
+   "from": 15,
+   "price_note": "engineer incl.",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://www.roundhouse.org.uk/visit/creative-studios/",
+   "description": "Professional recording studio inside the Roundhouse, built for young creatives. Check eligibility when you enquire."
+  },
+  {
+   "id": "s16",
+   "name": "Strongroom Studios",
+   "categories": [
+    "music"
+   ],
+   "area": "Central",
+   "neighbourhood": "Shoreditch",
+   "postcode": "EC2A 3SQ",
+   "lat": 51.52601,
+   "lng": -0.08014,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": "020 7426 5100",
+   "whatsapp": null,
+   "website": "https://www.strongroom.com/",
+   "description": "Legendary Shoreditch recording, mixing, writing and production rooms with engineers."
+  },
+  {
+   "id": "s17",
+   "name": "Miloco Studios",
+   "categories": [
+    "music"
+   ],
+   "area": "South",
+   "neighbourhood": "Bermondsey",
+   "postcode": "SE1 4SP",
+   "lat": 51.4941,
+   "lng": -0.08288,
+   "price": null,
+   "from": null,
+   "price_note": "booking office",
+   "phone": "020 7232 0008",
+   "whatsapp": null,
+   "website": "https://milocostudios.com/",
+   "description": "Booking office for a network of pro recording, mixing, writing and residential studios across London."
+  },
+  {
+   "id": "s18",
+   "name": "Metropolis Studios",
+   "categories": [
+    "music"
+   ],
+   "area": "West",
+   "neighbourhood": "Chiswick",
+   "postcode": "W4 1SY",
+   "lat": 51.49341,
+   "lng": -0.24951,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": "020 8742 1111",
+   "whatsapp": null,
+   "website": "https://www.thisismetropolis.com/",
+   "description": "Recording, mixing, mastering and Dolby Atmos rooms in The Power House, Chiswick."
+  },
+  {
+   "id": "s19",
+   "name": "RAK Studios",
+   "categories": [
+    "music"
+   ],
+   "area": "North",
+   "neighbourhood": "St John's Wood",
+   "postcode": "NW8 7BU",
+   "lat": 51.53418,
+   "lng": -0.16762,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": "020 7586 2012",
+   "whatsapp": null,
+   "website": "https://rakstudios.co.uk/",
+   "description": "Four recording studios with engineers, mastering, filming and events."
+  },
+  {
+   "id": "s20",
+   "name": "Abbey Road Studios",
+   "categories": [
+    "music"
+   ],
+   "area": "North",
+   "neighbourhood": "St John's Wood",
+   "postcode": "NW8 9AY",
+   "lat": 51.53215,
+   "lng": -0.17798,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": "020 7266 7000",
+   "whatsapp": null,
+   "website": "https://www.abbeyroad.com/",
+   "description": "The world's most famous studios for recording and mixing."
+  },
+  {
+   "id": "s21",
+   "name": "Oakwood London Studios",
+   "categories": [
+    "podcast",
+    "music"
+   ],
+   "area": "North",
+   "neighbourhood": "Edmonton",
+   "postcode": "N18 3AH",
+   "lat": 51.61302,
+   "lng": -0.04705,
+   "price": "from £30/hr",
+   "from": 30,
+   "price_note": "podcast room",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://oakwoodlondon.com/podcast-studio/",
+   "description": "Acoustically treated podcast room alongside music recording and production."
+  },
+  {
+   "id": "s22",
+   "name": "N1 Studios",
+   "categories": [
+    "photo"
+   ],
+   "area": "North",
+   "neighbourhood": "Kentish Town",
+   "postcode": "NW5 4PQ",
+   "lat": 51.55129,
+   "lng": -0.15193,
+   "price": "£225 half day",
+   "from": null,
+   "price_note": "£375 full day, + VAT",
+   "phone": "020 7267 4670",
+   "whatsapp": null,
+   "website": "http://www.n1studios.co.uk/",
+   "description": "Photographer designed daylight studio with blackout, kit, kitchen and parking."
+  },
+  {
+   "id": "s23",
+   "name": "Sugarland Studios",
+   "categories": [
+    "photo",
+    "video"
+   ],
+   "area": "North",
+   "neighbourhood": "Hornsey",
+   "postcode": "N8 8SL",
+   "lat": 51.58235,
+   "lng": -0.12529,
+   "price": "£300 half day",
+   "from": null,
+   "price_note": "5 hrs + VAT, £80/hr overtime",
+   "phone": "020 8340 6019",
+   "whatsapp": null,
+   "website": "https://www.sugarland.co.uk/studio",
+   "description": "Infinity cove studio for stills, film, interviews and video podcasts, with lighting and cameras available."
+  },
+  {
+   "id": "s24",
+   "name": "63 Sun Studio",
+   "categories": [
+    "photo",
+    "video"
+   ],
+   "area": "North",
+   "neighbourhood": "De Beauvoir",
+   "postcode": "N1 4EN",
+   "lat": 51.54206,
+   "lng": -0.08008,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": "07472 401000",
+   "whatsapp": null,
+   "website": "https://www.63sunstudio.com/",
+   "description": "Two daylight studios with skylights, full blackout, lift access, styling kit and lighting hire."
+  },
+  {
+   "id": "s25",
+   "name": "N5 Studios",
+   "categories": [
+    "photo"
+   ],
+   "area": "North",
+   "neighbourhood": "Highbury",
+   "postcode": "N5 2QX",
+   "lat": 51.5515,
+   "lng": -0.09078,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": "07774 236025",
+   "whatsapp": null,
+   "website": "https://www.n5studios.co.uk/",
+   "description": "Three floors of daylight space with three kitchens and a garden, ideal for food and lifestyle shoots."
+  },
+  {
+   "id": "s26",
+   "name": "Park Village Studios",
+   "categories": [
+    "photo",
+    "video"
+   ],
+   "area": "North",
+   "neighbourhood": "Regent's Park",
+   "postcode": "NW1 7PX",
+   "lat": 51.53552,
+   "lng": -0.14594,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://parkvillage.co.uk/studio-hire",
+   "description": "Large production studios for photography and film, with styling areas and production facilities."
+  },
+  {
+   "id": "s27",
+   "name": "Studio 557",
+   "categories": [
+    "photo",
+    "video"
+   ],
+   "area": "North",
+   "neighbourhood": "Kentish Town",
+   "postcode": "NW5 3AN",
+   "lat": 51.5495,
+   "lng": -0.14391,
+   "price": "from £27/hr",
+   "from": 27,
+   "price_note": "strobes and backdrops incl.",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://studio557.co.uk/",
+   "description": "Two versatile spaces for photographers and videographers with strobe lighting and backdrops included."
+  },
+  {
+   "id": "s28",
+   "name": "Soif Studios",
+   "categories": [
+    "photo",
+    "video"
+   ],
+   "area": "East",
+   "neighbourhood": "Hackney Central",
+   "postcode": "E8 3QE",
+   "lat": 51.54096,
+   "lng": -0.05557,
+   "price": "from £35/hr",
+   "from": 35,
+   "price_note": "7 studios",
+   "phone": "020 3488 5177",
+   "whatsapp": null,
+   "website": "https://www.soifstudios.co.uk/",
+   "description": "Seven studios across 4,500 sq ft for shoots, castings and workshops."
+  },
+  {
+   "id": "s29",
+   "name": "Peanut Factory Studio",
+   "categories": [
+    "photo",
+    "video"
+   ],
+   "area": "East",
+   "neighbourhood": "Hackney Wick",
+   "postcode": "E3 2NQ",
+   "lat": 51.53777,
+   "lng": -0.0228,
+   "price": "from £50/hr",
+   "from": 50,
+   "price_note": "daylight",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://peanutfactorystudio.com/studio-hire",
+   "description": "600 sq ft daylight studio with skylights, props, coloramas and hand painted backdrops."
+  },
+  {
+   "id": "s30",
+   "name": "Arch Photo Studio",
+   "categories": [
+    "photo",
+    "video"
+   ],
+   "area": "South",
+   "neighbourhood": "Camberwell",
+   "postcode": "SE5 0NG",
+   "lat": 51.4821,
+   "lng": -0.09578,
+   "price": "£120 for 2 hrs",
+   "from": 60,
+   "price_note": "VAT incl.",
+   "phone": "07973 844035",
+   "whatsapp": null,
+   "website": "https://archphoto.studio/",
+   "description": "Railway arch studio with blackout, stage, backdrops, green screen and lighting."
+  },
+  {
+   "id": "s31",
+   "name": "Scope Media Studios",
+   "categories": [
+    "photo",
+    "video",
+    "podcast",
+    "music"
+   ],
+   "area": "South",
+   "neighbourhood": "Camberwell",
+   "postcode": "SE5 9HW",
+   "lat": 51.47256,
+   "lng": -0.10114,
+   "price": "£80 for 2 hrs",
+   "from": 40,
+   "price_note": "bookable by room",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://www.scopemediastudios.co.uk/spaces",
+   "description": "4,000 sq ft of coves, a daylight space, podcast, DJ and music rooms under one roof."
+  },
+  {
+   "id": "s32",
+   "name": "Half Baked Studio",
+   "categories": [
+    "photo"
+   ],
+   "area": "South",
+   "neighbourhood": "Peckham",
+   "postcode": "SE15 1TF",
+   "lat": 51.48323,
+   "lng": -0.05579,
+   "price": "£300 day",
+   "from": null,
+   "price_note": "editorial rate, + VAT",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://www.halfbakedstudio.co.uk/",
+   "description": "1,400 sq ft dry hire space with a kitchen set up for food and product shoots."
+  },
+  {
+   "id": "s33",
+   "name": "Podshop Studios",
+   "categories": [
+    "podcast",
+    "video"
+   ],
+   "area": "Central",
+   "neighbourhood": "Shoreditch",
+   "postcode": "EC2A 2EA",
+   "lat": 51.52196,
+   "lng": -0.08427,
+   "price": "£50/hr + VAT",
+   "from": 50,
+   "price_note": "technician on site",
+   "phone": "020 4652 2639",
+   "whatsapp": null,
+   "website": "https://www.podshoponline.co.uk/services/podcast-studio",
+   "description": "Audio and video podcast studios with on site technicians and production services."
+  },
+  {
+   "id": "s34",
+   "name": "Tradestars Islington",
+   "categories": [
+    "podcast"
+   ],
+   "area": "North",
+   "neighbourhood": "Holloway",
+   "postcode": "N7 9EY",
+   "lat": 51.54846,
+   "lng": -0.12434,
+   "price": "£39/hr",
+   "from": 39,
+   "price_note": "VAT incl.",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://tradestars.space/extras/floating-podcast-studio-tradestars-islington/",
+   "description": "Podcast room with mics and headphones, with half and full day discounts."
+  },
+  {
+   "id": "s35",
+   "name": "Haven Talks Studios",
+   "categories": [
+    "podcast",
+    "video"
+   ],
+   "area": "East",
+   "neighbourhood": "Bromley by Bow",
+   "postcode": "E3 3DA",
+   "lat": 51.52726,
+   "lng": -0.01057,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://www.haventalks.co.uk/",
+   "description": "Multi camera podcast and content studio, open seven days a week."
+  },
+  {
+   "id": "s36",
+   "name": "THE NEW BLXCK",
+   "categories": [
+    "podcast",
+    "video"
+   ],
+   "area": "East",
+   "neighbourhood": "Spitalfields",
+   "postcode": "E1 6SZ",
+   "lat": 51.52229,
+   "lng": -0.07519,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://thenewblxck.studio/",
+   "description": "Studio and event space for live podcasts, panels, launches and film nights."
+  },
+  {
+   "id": "s37",
+   "name": "Isle of Pods",
+   "categories": [
+    "podcast",
+    "video"
+   ],
+   "area": "East",
+   "neighbourhood": "Canary Wharf",
+   "postcode": "E14 5HX",
+   "lat": 51.50462,
+   "lng": -0.01629,
+   "price": "£350 per episode",
+   "from": 350,
+   "price_note": "1 studio hr + edit incl.",
+   "phone": null,
+   "whatsapp": "07407 211339",
+   "website": "https://www.isleofpods.com/pricing",
+   "description": "All inclusive video podcast: engineer, two cameras, lighting, teleprompters, edit and vertical clips."
+  },
+  {
+   "id": "s38",
+   "name": "Podcast House Farringdon",
+   "categories": [
+    "podcast",
+    "video"
+   ],
+   "area": "Central",
+   "neighbourhood": "Farringdon",
+   "postcode": "EC1M 5QU",
+   "lat": 51.52075,
+   "lng": -0.10458,
+   "price": "£130/hr",
+   "from": 130,
+   "price_note": "production support",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://podcasthouse.uk/",
+   "description": "Purpose built video and audio podcast studios with production support."
+  },
+  {
+   "id": "s39",
+   "name": "Podcast House Kennington",
+   "categories": [
+    "podcast",
+    "video"
+   ],
+   "area": "South",
+   "neighbourhood": "Kennington",
+   "postcode": "SE11 5DP",
+   "lat": 51.48796,
+   "lng": -0.11209,
+   "price": "£130/hr",
+   "from": 130,
+   "price_note": "production support",
+   "phone": "020 3307 6005",
+   "whatsapp": null,
+   "website": "https://podcasthouse.uk/podcast-studio-kennington",
+   "description": "Video podcast recording with camera, lighting, audio, editing and remote recording."
+  },
+  {
+   "id": "s40",
+   "name": "VOXPOD",
+   "categories": [
+    "podcast",
+    "video"
+   ],
+   "area": "West",
+   "neighbourhood": "Fulham",
+   "postcode": "SW6 4TJ",
+   "lat": 51.47376,
+   "lng": -0.20267,
+   "price": "£75/hr + VAT",
+   "from": 75,
+   "price_note": "engineer incl.",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://voxpod.studio/podcast/",
+   "description": "Two podcast studios with an engineer on every audio or video session and fast delivery."
+  },
+  {
+   "id": "s41",
+   "name": "Podcast Studio London",
+   "categories": [
+    "podcast",
+    "video"
+   ],
+   "area": "West",
+   "neighbourhood": "Kensal Town",
+   "postcode": "W10 5BN",
+   "lat": 51.52602,
+   "lng": -0.20817,
+   "price": "from £200/hr",
+   "from": 200,
+   "price_note": "engineer incl.",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://www.podcaststudiolondon.com/",
+   "description": "Acoustically engineered studio in Canalot, audio only or 4K multi camera, with remote guest dial in."
+  },
+  {
+   "id": "s42",
+   "name": "Fitzrovia Post",
+   "categories": [
+    "podcast"
+   ],
+   "area": "North",
+   "neighbourhood": "Camden Town",
+   "postcode": "NW1 7DJ",
+   "lat": 51.53987,
+   "lng": -0.14768,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://www.fitzroviapost.com/",
+   "description": "Audio post house for podcast recording, voice, ADR, editing, sound design and mixing."
+  },
+  {
+   "id": "s43",
+   "name": "Finchley Studios",
+   "categories": [
+    "podcast",
+    "video",
+    "photo"
+   ],
+   "area": "North",
+   "neighbourhood": "Finchley Central",
+   "postcode": "N3 1HH",
+   "lat": 51.60112,
+   "lng": -0.19474,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": "07587 827200",
+   "whatsapp": null,
+   "website": "https://www.finchley.co.uk/",
+   "description": "Content space for video podcasts, filming, green screen and photography, with technician packages."
+  },
+  {
+   "id": "s44",
+   "name": "Kennington Film Studios",
+   "categories": [
+    "video",
+    "photo",
+    "podcast"
+   ],
+   "area": "South",
+   "neighbourhood": "Kennington",
+   "postcode": "SE11 4PT",
+   "lat": 51.48595,
+   "lng": -0.11044,
+   "price": "from £70/hr",
+   "from": 70,
+   "price_note": "listed rate",
+   "phone": "020 3405 2263",
+   "whatsapp": "020 8106 9480",
+   "website": "https://kenningtonfilmstudios.com/",
+   "description": "Three sound treated stages across 4,500 sq ft, a vodcast studio, green rooms and hair and make up."
+  },
+  {
+   "id": "s45",
+   "name": "Qube West",
+   "categories": [
+    "video",
+    "photo",
+    "music"
+   ],
+   "area": "West",
+   "neighbourhood": "Park Royal",
+   "postcode": "W3 0SL",
+   "lat": 51.52495,
+   "lng": -0.28307,
+   "price": "from £55/hr + VAT",
+   "from": 55,
+   "price_note": "listed rate",
+   "phone": null,
+   "whatsapp": null,
+   "website": "https://www.theqube.com/",
+   "description": "Large creative complex with film, photo and recording spaces."
+  },
+  {
+   "id": "s46",
+   "name": "Big Sky Studios",
+   "categories": [
+    "video",
+    "photo"
+   ],
+   "area": "North",
+   "neighbourhood": "Caledonian Road",
+   "postcode": "N7 9QH",
+   "lat": 51.54402,
+   "lng": -0.12419,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": "020 7619 6600",
+   "whatsapp": null,
+   "website": "https://bigskylondon.com/studios/",
+   "description": "15 studios across seven buildings for film, photography, commercials and events."
+  },
+  {
+   "id": "s47",
+   "name": "Loft Studios",
+   "categories": [
+    "video",
+    "photo"
+   ],
+   "area": "West",
+   "neighbourhood": "Kensal Green",
+   "postcode": "NW10 6QU",
+   "lat": 51.52776,
+   "lng": -0.23532,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": "020 8969 0234",
+   "whatsapp": null,
+   "website": "https://www.loftstudios.co.uk/",
+   "description": "Six serviced studios with infinity coves, daylight and outdoor space for shoots and events."
+  },
+  {
+   "id": "s48",
+   "name": "3 Mills Studios",
+   "categories": [
+    "video"
+   ],
+   "area": "East",
+   "neighbourhood": "Bromley by Bow",
+   "postcode": "E3 3DU",
+   "lat": 51.52684,
+   "lng": -0.00642,
+   "price": null,
+   "from": null,
+   "price_note": null,
+   "phone": "020 8215 3330",
+   "whatsapp": null,
+   "website": "https://3mills.com/",
+   "description": "Film and TV stages, rehearsal rooms and production offices on a historic island site."
+  }
+ ]
+}

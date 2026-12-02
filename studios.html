@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Map London | Primpro</title>
+<meta name="description" content="Every creative studio in London on one map. Music, rehearsal, photo, podcast and video studios with prices, phone numbers, WhatsApp and booking links. Curated by Primpro.">
+<meta property="og:title" content="Studio Map London | Primpro">
+<meta property="og:description" content="Find and book music, photo, podcast and video studios across London. Prices, numbers and links in one place.">
+<link rel="icon" href="favicon.svg">
+<script src="consent.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<style>
+/* Studio Map: black ground, gold accent (Primpro brand). List on the left, map on the right; stacked on phones. */
+:root{
+  --bg:#0A0A0A; --surface:#141414; --surface2:#1C1C1C; --ink:#F5F2EA; --muted:#A3A3A3; --line:#262626;
+  --gold:#E8B23A; --gold-ink:#0A0A0A;
+  --music:#E8B23A; --rehearsal:#F07E3C; --photo:#7FB7E8; --podcast:#B48CE8; --video:#6FD3A1;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+p{margin:0}
+.eyebrow{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:var(--gold)}
+
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{font-style:normal;width:30px;height:30px;border-radius:8px;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;font:900 19px/1 Verdana,Arial,sans-serif}
+.brand span{font-weight:300;color:var(--muted)}
+.nav nav{display:flex;gap:20px;font-size:.92rem;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+.nav nav a[aria-current]{color:var(--ink);font-weight:600}
+
+.hero{padding-block:44px 24px;display:grid;gap:14px}
+.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 b{color:var(--gold);font-weight:800}
+.hero p{font-size:1.1rem;color:var(--muted);font-weight:300;max-width:60ch}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:6px;font-size:.9rem;color:var(--muted)}
+.stats b{color:var(--ink);font-size:1.25rem;font-weight:800;margin-right:6px}
+
+.controls{position:sticky;top:0;z-index:600;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-block:1px solid var(--line);padding-block:12px}
+.controls .wrap{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.chip[aria-pressed="true"] .dot{outline:2px solid var(--gold-ink)}
+.search{flex:1 1 220px;min-width:0;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-size:.92rem}
+select{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem}
+.count{font-size:.85rem;color:var(--muted);margin-left:auto}
+.viewtoggle{display:none}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;padding-block:20px}
+.list{display:grid;gap:12px;align-content:start}
+.mapbox{position:sticky;top:132px;height:calc(100vh - 152px);min-height:420px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+#map{width:100%;height:100%;background:#111}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;cursor:pointer;transition:border-color .15s}
+.card:hover,.card.active{border-color:var(--gold)}
+.card .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card h3{font-size:1.12rem;font-weight:800;letter-spacing:-.01em}
+.card .where{font-size:.85rem;color:var(--muted);margin-top:3px}
+.price{text-align:right;white-space:nowrap}
+.price b{display:block;color:var(--gold);font-size:1.05rem;font-weight:800}
+.price small{color:var(--muted);font-size:.72rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:999px;border:1px solid currentColor}
+.card .desc{font-size:.9rem;color:#cfcac0;font-weight:300}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.85rem;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface2)}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.btn svg{width:15px;height:15px}
+.empty{padding:40px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+
+.leaflet-container{font-family:var(--sans)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.leaflet-popup-content{margin:12px 14px;font-size:.88rem;line-height:1.4}
+.leaflet-popup-content b{font-size:1rem}
+.leaflet-popup-content .pp{color:var(--gold);font-weight:800}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.pin{width:18px;height:18px;border-radius:50%;border:3px solid #0A0A0A;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.pin.on{width:26px;height:26px;box-shadow:0 0 0 3px var(--gold)}
+
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-block:28px 40px;border-top:1px solid var(--line)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:12px;align-content:start}
+.panel h2{font-size:1.6rem;font-weight:800;letter-spacing:-.01em}
+.panel p{color:var(--muted);font-weight:300}
+.note{font-size:.8rem;color:var(--muted);padding-bottom:24px;max-width:90ch}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .split{grid-template-columns:1fr}
+  .viewtoggle{display:inline-flex}
+  .mapbox{position:relative;top:0;height:62vh;min-height:360px}
+  .split[data-view="list"] .mapbox{display:none}
+  .split[data-view="map"] .list{display:none}
+  .cta{grid-template-columns:1fr}
+  .count{margin-left:0}
+  #cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  #cats .chip{flex:0 0 auto}
+  .search{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="/"><i>P</i>Primpro<span>Studio Map</span></a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/studios" aria-current="page">Studio Map</a>
+      <a href="/artists">Artists</a>
+      <a href="/pullup">Pull Up</a>
+      <a href="#list-your-studio">List your studio</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">The Studio Map · London</div>
+    <h1>Every studio. <b>One map.</b></h1>
+    <p>Music, rehearsal, photo, podcast and video studios across London, with prices, numbers and booking links in one place. Find a room, tap to call, WhatsApp or book. No middleman, no booking fee.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+</div>
+
+<div class="controls">
+  <div class="wrap" style="display:grid;gap:10px">
+    <div class="row" id="cats" role="group" aria-label="Studio type"></div>
+    <div class="row">
+      <input class="search" id="q" type="search" placeholder="Search a studio, area or postcode" aria-label="Search studios">
+      <select id="area" aria-label="Area">
+        <option value="">All of London</option>
+        <option>Central</option><option>North</option><option>East</option><option>South</option><option>West</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="price">Cheapest first</option>
+        <option value="name">A to Z</option>
+      </select>
+      <button class="chip viewtoggle" id="viewBtn" type="button" aria-pressed="false">Show map</button>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="split" id="split" data-view="list">
+    <div class="list" id="list"></div>
+    <div class="mapbox"><div id="map" role="region" aria-label="Map of studios"></div></div>
+  </section>
+
+  <p class="note" id="note">Prices are the lowest published rate we found on each studio's own site or listing, checked <span id="checked"></span>. Rates change with time of day, room and extras like an engineer, so always confirm when you book. Spot something out of date? <a href="mailto:hello@primpro.co.uk?subject=Studio%20Map%20update">Tell us</a> and we will fix it.</p>
+
+  <section class="cta" id="list-your-studio">
+    <div class="panel">
+      <div class="eyebrow">Studio owners</div>
+      <h2>Run a studio? Get on the map.</h2>
+      <p>Listing is free. Send us your rates, photos and booking link, or claim your listing to update it. Featured spots and content partnerships available.</p>
+      <div class="actions">
+        <a class="btn primary" data-track="claim_whatsapp" href="https://wa.me/447300361178?text=Hi%20Primpro%2C%20I%27d%20like%20to%20list%20or%20update%20my%20studio%20on%20the%20Studio%20Map.">WhatsApp us</a>
+        <a class="btn" data-track="claim_email" href="mailto:hello@primpro.co.uk?subject=List%20my%20studio%20on%20the%20Primpro%20Studio%20Map&body=Studio%20name%3A%0AType%20(music%2Fphoto%2Fpodcast%2Fvideo)%3A%0AAddress%20and%20postcode%3A%0APhone%20or%20WhatsApp%3A%0AWebsite%20or%20booking%20link%3A%0AStarting%20price%20per%20hour%3A">Email your details</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">Creatives and brands</div>
+      <h2>Found the room. Need the rest?</h2>
+      <p>Primpro produces shoots, sessions and content from idea to final edit: talent, crew, studio booking and creative direction under one roof.</p>
+      <div class="actions">
+        <a class="btn primary" data-track="production_enquiry" href="mailto:hello@primpro.co.uk?subject=Production%20enquiry%20from%20the%20Studio%20Map">Start a project</a>
+        <a class="btn" href="/">See what we do</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>The Studio Map is curated by Primpro Ltd. Listings link straight to each studio; we take no booking fee.</span>
+    <span><a href="#" onclick="primproCookieSettings();return false;">Cookie settings</a> · <a href="/privacy">Privacy</a></span>
+  </footer>
+</div>
+
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script>
+(function(){
+  var CATS={music:'Music',rehearsal:'Rehearsal',photo:'Photo',podcast:'Podcast',video:'Video & film'};
+  var COLORS={music:'var(--music)',rehearsal:'var(--rehearsal)',photo:'var(--photo)',podcast:'var(--podcast)',video:'var(--video)'};
+  var HEX={music:'#E8B23A',rehearsal:'#F07E3C',photo:'#7FB7E8',podcast:'#B48CE8',video:'#6FD3A1'};
+  var ICON={
+    call:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.9 9.9 0 1 1 8.3 4.6zm0-21.8A11.8 11.8 0 0 0 1.8 17.8L0 24l6.4-1.7A11.8 11.8 0 1 0 12 0z"/></svg>',
+    web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>',
+    dir:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+  };
+  var state={cat:'',q:'',area:'',sort:'price'};
+  var data=[],markers={},map,active=null;
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function track(action,label){try{if(window.gtag)gtag('event',action,{event_category:'studio_map',event_label:label})}catch(e){}}
+  function tel(p){return 'tel:'+p.replace(/[^\d+]/g,'')}
+  function wa(p){var d=p.replace(/\D/g,'');if(d.charAt(0)==='0')d='44'+d.slice(1);return 'https://wa.me/'+d+'?text='+encodeURIComponent('Hi, I found you on the Primpro Studio Map and would like to book a session.')}
+  function dir(s){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.name+', '+s.postcode)}
+  function utm(u){try{var x=new URL(u);x.searchParams.set('utm_source','primpro');x.searchParams.set('utm_medium','studio_map');return x.toString()}catch(e){return u}}
+
+  function buildCats(){
+    var el=document.getElementById('cats');
+    var html='<button type="button" class="chip" data-cat="" aria-pressed="true">All studios</button>';
+    Object.keys(CATS).forEach(function(k){html+='<button type="button" class="chip" data-cat="'+k+'" aria-pressed="false"><span class="dot" style="background:'+HEX[k]+'"></span>'+CATS[k]+'</button>'});
+    el.innerHTML=html;
+    el.addEventListener('click',function(e){var b=e.target.closest('[data-cat]');if(!b)return;state.cat=b.dataset.cat;el.querySelectorAll('[data-cat]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});render()});
+  }
+
+  function filtered(){
+    var q=state.q.toLowerCase();
+    return data.filter(function(s){
+      if(state.cat&&s.categories.indexOf(state.cat)<0)return false;
+      if(state.area&&s.area!==state.area)return false;
+      if(q&&(s.name+' '+s.neighbourhood+' '+s.postcode+' '+s.description).toLowerCase().indexOf(q)<0)return false;
+      return true;
+    }).sort(function(a,b){
+      if(state.sort==='name')return a.name.localeCompare(b.name);
+      var pa=a.from==null?1e9:a.from,pb=b.from==null?1e9:b.from;return pa-pb||a.name.localeCompare(b.name);
+    });
+  }
+
+  function card(s){
+    var tags=s.categories.map(function(c){return '<span class="tag" style="color:'+HEX[c]+'">'+CATS[c]+'</span>'}).join('');
+    var price=s.price?'<b>'+esc(s.price)+'</b><small>'+esc(s.price_note||'')+'</small>':'<b style="color:var(--muted);font-size:.9rem">Price on request</b>';
+    var acts='';
+    if(s.booking)acts+='<a class="btn primary" data-track="book" href="'+esc(utm(s.booking))+'" target="_blank" rel="noopener">'+ICON.web+'Book</a>';
+    if(s.phone)acts+='<a class="btn" data-track="call" href="'+tel(s.phone)+'">'+ICON.call+'Call</a>';
+    if(s.whatsapp)acts+='<a class="btn" data-track="whatsapp" href="'+wa(s.whatsapp)+'" target="_blank" rel="noopener">'+ICON.wa+'WhatsApp</a>';
+    if(s.website)acts+='<a class="btn" data-track="website" href="'+esc(utm(s.website))+'" target="_blank" rel="noopener">'+ICON.web+'Website</a>';
+    acts+='<a class="btn" data-track="directions" href="'+dir(s)+'" target="_blank" rel="noopener">'+ICON.dir+'Directions</a>';
+    return '<article class="card" data-id="'+s.id+'" tabindex="0"><div class="top"><div><h3>'+esc(s.name)+'</h3><div class="where">'+esc(s.neighbourhood)+' · '+esc(s.postcode)+'</div></div><div class="price">'+price+'</div></div><div class="tags">'+tags+'</div>'+(s.description?'<p class="desc">'+esc(s.description)+'</p>':'')+'<div class="actions">'+acts+'</div></article>';
+  }
+
+  function render(){
+    var rows=filtered(),list=document.getElementById('list');
+    list.innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">No studios match that yet. <a href="#list-your-studio">Know one we are missing?</a></div>';
+    document.getElementById('count').textContent=rows.length+' of '+data.length+' studios';
+    var ids={};rows.forEach(function(s){ids[s.id]=1});
+    var b=[];
+    data.forEach(function(s){var m=markers[s.id];if(!m)return;if(ids[s.id]){if(!map.hasLayer(m))m.addTo(map);b.push(m.getLatLng())}else if(map.hasLayer(m))map.removeLayer(m)});
+    if(b.length&&!active)map.fitBounds(L.latLngBounds(b),{padding:[30,30],maxZoom:14});
+  }
+
+  function icon(s,on){var c=HEX[s.categories[0]];return L.divIcon({className:'',html:'<div class="pin'+(on?' on':'')+'" style="background:'+c+'"></div>',iconSize:on?[26,26]:[18,18],iconAnchor:on?[13,13]:[9,9]})}
+
+  function select(id,fly){
+    if(active&&markers[active])markers[active].setIcon(icon(byId(active),false));
+    active=id;var s=byId(id),m=markers[id];
+    document.querySelectorAll('.card').forEach(function(c){c.classList.toggle('active',c.dataset.id===id)});
+    if(m){m.setIcon(icon(s,true));m.setZIndexOffset(1000);if(fly)map.flyTo(m.getLatLng(),15,{duration:.6});m.openPopup()}
+  }
+  function byId(id){for(var i=0;i<data.length;i++)if(data[i].id===id)return data[i]}
+
+  function popup(s){
+    var p=s.price?'<div class="pp">'+esc(s.price)+'</div>':'';
+    var links=[];
+    if(s.phone)links.push('<a href="'+tel(s.phone)+'">Call</a>');
+    if(s.whatsapp)links.push('<a href="'+wa(s.whatsapp)+'" target="_blank" rel="noopener">WhatsApp</a>');
+    if(s.website)links.push('<a href="'+esc(utm(s.booking||s.website))+'" target="_blank" rel="noopener">Book</a>');
+    return '<b>'+esc(s.name)+'</b><br><span style="color:#A3A3A3">'+s.categories.map(function(c){return CATS[c]}).join(' · ')+' · '+esc(s.neighbourhood)+'</span>'+p+'<div style="margin-top:6px;display:flex;gap:10px">'+links.join('')+'</div>';
+  }
+
+  function init(json){
+    data=json.studios.map(function(s,i){s.id=s.id||('s'+i);return s});
+    document.getElementById('checked').textContent=json.checked||'recently';
+    var counts={};data.forEach(function(s){s.categories.forEach(function(c){counts[c]=(counts[c]||0)+1})});
+    var areas={};data.forEach(function(s){areas[s.area]=1});
+    var cheapest=data.filter(function(s){return s.from!=null}).sort(function(a,b){return a.from-b.from})[0];
+    document.getElementById('stats').innerHTML='<span><b>'+data.length+'</b>studios mapped</span><span><b>'+Object.keys(counts).length+'</b>studio types</span><span><b>'+Object.keys(areas).length+'</b>corners of London</span>'+(cheapest?'<span><b>£'+cheapest.from+'</b>cheapest hourly rate</span>':'');
+    map=L.map('map',{scrollWheelZoom:false,zoomControl:true}).setView([51.51,-0.11],11);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+    data.forEach(function(s){
+      if(s.lat==null||s.lng==null)return;
+      var m=L.marker([s.lat,s.lng],{icon:icon(s,false),title:s.name}).bindPopup(popup(s));
+      m.on('click',function(){select(s.id,false);var c=document.querySelector('.card[data-id="'+s.id+'"]');if(c&&window.innerWidth>900)c.scrollIntoView({behavior:'smooth',block:'center'});track('pin_click',s.name)});
+      markers[s.id]=m;
+    });
+    render();
+  }
+
+  buildCats();
+  document.getElementById('q').addEventListener('input',function(e){state.q=e.target.value;active=null;render()});
+  document.getElementById('area').addEventListener('change',function(e){state.area=e.target.value;active=null;render()});
+  document.getElementById('sort').addEventListener('change',function(e){state.sort=e.target.value;render()});
+  document.getElementById('viewBtn').addEventListener('click',function(){
+    var sp=document.getElementById('split'),toMap=sp.dataset.view==='list';
+    sp.dataset.view=toMap?'map':'list';this.textContent=toMap?'Show list':'Show map';this.setAttribute('aria-pressed',toMap?'true':'false');
+    if(toMap)setTimeout(function(){map.invalidateSize();render()},50);
+  });
+  document.getElementById('list').addEventListener('click',function(e){
+    var a=e.target.closest('a[data-track]'),c=e.target.closest('.card');
+    if(a){track(a.dataset.track,c?byId(c.dataset.id).name:'');return}
+    if(c)select(c.dataset.id,true);
+  });
+  document.getElementById('list').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('card'))select(e.target.dataset.id,true)});
+  document.querySelectorAll('.cta a[data-track]').forEach(function(a){a.addEventListener('click',function(){track(a.dataset.track,'')})});
+
+  fetch("studios.json").then(function(r){return r.json()}).then(init).catch(function(){document.getElementById('list').innerHTML='<div class="empty">The map could not load. Refresh to try again.</div>'});
+})();
+</script>
+</body>
+</html>
